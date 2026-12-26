@@ -3,40 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منشئ مشاريع Qwen</title>
+  <title>Qwen Vibe Studio</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <div class="app">
-    <header>
-      <div class="logo">🛠️</div>
-      <div>
-        <h1>منشئ مشاريع Qwen</h1>
-        <p class="sub">حوّل ردود Qwen إلى مشروع ZIP جاهز</p>
+    <header class="head">
+      <div class="logo">◆</div>
+      <div class="head-text">
+        <h1>Qwen Vibe Studio</h1>
+        <p>بيئة تطوير كاملة داخل Qwen</p>
       </div>
+      <span class="chip" id="status">…</span>
     </header>
 
+    <section class="actions">
+      <button id="openStudio" class="btn primary">⛶ فتح الاستوديو <kbd>Alt+Q</kbd></button>
+      <div class="grid2">
+        <button id="extract" class="btn ghost">⤓ استخراج آخر رد</button>
+        <button id="zip" class="btn ghost">⬇ تحميل ZIP</button>
+      </div>
+    </section>
+
     <section class="card">
-      <h2>الخطوات</h2>
-      <ol>
-        <li>ادخل <b>chat.qwen.ai</b> وستظهر لك أيقونة 🛠️ عائمة.</li>
-        <li>اضغط <b>حقن المخطط</b> ثم أرسل الطلب لـ Qwen.</li>
-        <li>بعد رد Qwen اضغط <b>استخراج تلقائي</b> أو <b>لصق واستخراج</b>.</li>
-        <li>اضغط <b>تحميل ZIP</b> لتنزيل المشروع كاملاً.</li>
+      <h2>مخطط المشروع (Blueprint)</h2>
+      <p class="hint">برومبت جاهز يجعل Qwen يكتب المشروع بصيغة قابلة للاستخراج تلقائياً.</p>
+      <textarea id="blueprint" readonly spellcheck="false"></textarea>
+      <button id="copy" class="btn ghost small">📋 نسخ المخطط</button>
+    </section>
+
+    <section class="card">
+      <h2>كيف تعمل؟</h2>
+      <ol class="steps">
+        <li>افتح <b>chat.qwen.ai</b> — ستظهر أيقونة ◆ عائمة.</li>
+        <li>اضغط <b>✨ Vibe</b> واكتب ما تريد، ثم احقن البرومبت في Qwen.</li>
+        <li>بعد الرد: <b>⤓ استخراج</b> أو الصق الرد وطبّقه.</li>
+        <li>عدّل، عاين مباشرة، ثم <b>⬇ ZIP</b> — ملف صالح 100%.</li>
       </ol>
     </section>
 
-    <section class="card">
-      <h2>المخطط (Blueprint)</h2>
-      <p class="hint">انسخ هذا البرومبت وألصقه في Qwen ليصمم مشروعاً متكاملاً:</p>
-      <textarea id="blueprint" readonly></textarea>
-      <button id="copyBtn">📋 نسخ المخطط</button>
-    </section>
-
-    <footer>
-      <span id="status">الإضافة تعمل ✅</span>
+    <footer class="foot">
+      <span>كل شيء يعمل محلياً — بلا خوادم</span>
+      <span id="shortcuts">Alt+Q · Alt+E · Ctrl+S</span>
     </footer>
   </div>
+
   <script src="js/shared.js"></script>
   <script src="js/popup.js"></script>
 </body>

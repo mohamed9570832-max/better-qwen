@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Qwen Project Builder — منشئ مشاريع Qwen",
-  "version": "1.0.0",
-  "description": "إضافة تضيف ميزات لموقع Qwen: حقن مخطط مشروع احترافي، استخراج الأكواد من الردود، وتحويلها إلى مشروع ZIP جاهز للتشغيل.",
+  "name": "Qwen Vibe Studio — بيئة تطوير داخل Qwen",
+  "short_name": "Vibe Studio",
+  "version": "2.0.0",
+  "description": "IDE كامل داخل Qwen: استخراج ملفات المشروع، محرّر أكواد، معاينة مباشرة، منطقة Vibe Coding، وتصدير ZIP صالح ومفحوص قبل التنزيل.",
+  "minimum_chrome_version": "102",
   "action": {
     "default_popup": "popup.html",
-    "default_title": "منشئ مشاريع Qwen"
+    "default_title": "Qwen Vibe Studio"
   },
   "icons": {
     "16": "icons/icon16.png",
@@ -20,14 +22,48 @@
         "https://chat.qwen.ai/*",
         "https://tongyi.aliyun.com/*"
       ],
-      "js": ["js/zip.js", "js/shared.js", "js/content.js"],
-      "css": ["css/content.css"],
-      "run_at": "document_idle"
+      "js": [
+        "js/zip.js",
+        "js/parser.js",
+        "js/shared.js",
+        "js/editor.js",
+        "js/preview.js",
+        "js/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
     }
   ],
   "background": {
     "service_worker": "js/background.js"
   },
-  "permissions": ["downloads", "storage", "scripting"],
-  "host_permissions": ["https://*.qwen.ai/*", "https://tongyi.aliyun.com/*"]
+  "permissions": [
+    "downloads",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://*.qwen.ai/*",
+    "https://qwen.ai/*",
+    "https://tongyi.aliyun.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["css/content.css"],
+      "matches": [
+        "https://*.qwen.ai/*",
+        "https://qwen.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://tongyi.aliyun.com/*"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-studio": {
+      "suggested_key": { "default": "Alt+Q" },
+      "description": "فتح/إغلاق Qwen Vibe Studio"
+    }
+  }
 }
