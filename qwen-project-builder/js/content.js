@@ -1194,17 +1194,24 @@ console.log('Vibe Studio جاهز ✨');
     });
   }
 
+  let studioReady = false;
+  let pendingCommand = null;
+
+  function runCommand(command) {
+    if (!studioReady) { pendingCommand = command || 'open'; return; }
+    switch (command) {
+      case 'toggle': toggleStudio(); break;
+      case 'extract': openStudio(); setTimeout(() => extractFromPage(false), 250); break;
+      case 'zip': openStudio(); setTimeout(downloadZip, 250); break;
+      default: openStudio();
+    }
+  }
+
+  // نسجّل المستمع فوراً حتى تعمل أوامر النافذة/الاختصار أثناء التهيئة
   function bindRuntimeMessages() {
     try {
       chrome.runtime.onMessage.addListener((msg) => {
-        if (!msg || msg.type !== 'qpb:command') return;
-        switch (msg.command) {
-          case 'toggle': toggleStudio(); break;
-          case 'open': openStudio(); break;
-          case 'extract': openStudio(); setTimeout(() => extractFromPage(false), 250); break;
-          case 'zip': openStudio(); setTimeout(downloadZip, 250); break;
-          default: openStudio();
-        }
+        if (msg && msg.type === 'qpb:command') runCommand(msg.command);
       });
     } catch (e) { /* تجاهل */ }
   }
@@ -1773,7 +1780,6 @@ console.log('Vibe Studio جاهز ✨');
 
     bindEvents();
     bindLifecycle();
-    bindRuntimeMessages();
     if (!editor && state.activePath) ensureEditor();
 
     renderAll();
@@ -1784,9 +1790,18 @@ console.log('Vibe Studio جاهز ✨');
     log('ok', 'Qwen Vibe Studio جاهز — Alt+Q لفتح اللوحة');
     if (state.files.length) log('log', state.files.length + ' ملف في المشروع');
 
+    studioReady = true;
+    if (pendingCommand) {
+      const cmd = pendingCommand;
+      pendingCommand = null;
+      setTimeout(() => runCommand(cmd), 80);
+    }
+
     // فتح تلقائي أول مرة لتظهر الإضافة للمستخدم
     if (!hadState) setTimeout(() => { if (!isOpen) openStudio(); }, 1200);
   }
+
+  bindRuntimeMessages();
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init, { once: true });
