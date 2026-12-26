@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منشئ مشاريع Qwen</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">🛠️</div>
+      <div>
+        <h1>منشئ مشاريع Qwen</h1>
+        <p class="sub">حوّل ردود Qwen إلى مشروع ZIP جاهز</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>الخطوات</h2>
+      <ol>
+        <li>ادخل <b>chat.qwen.ai</b> وستظهر لك أيقونة 🛠️ عائمة.</li>
+        <li>اضغط <b>حقن المخطط</b> ثم أرسل الطلب لـ Qwen.</li>
+        <li>بعد رد Qwen اضغط <b>استخراج تلقائي</b> أو <b>لصق واستخراج</b>.</li>
+        <li>اضغط <b>تحميل ZIP</b> لتنزيل المشروع كاملاً.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>المخطط (Blueprint)</h2>
+      <p class="hint">انسخ هذا البرومبت وألصقه في Qwen ليصمم مشروعاً متكاملاً:</p>
+      <textarea id="blueprint" readonly></textarea>
+      <button id="copyBtn">📋 نسخ المخطط</button>
+    </section>
+
+    <footer>
+      <span id="status">الإضافة تعمل ✅</span>
+    </footer>
+  </div>
+  <script src="js/shared.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>
