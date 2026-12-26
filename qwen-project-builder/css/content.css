@@ -1,0 +1,135 @@
+/* content.css — تنسيق اللوحة العائمة داخل موقع Qwen */
+
+#qwen-pb-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  font-size: 24px;
+  z-index: 2147483646;
+  background: linear-gradient(135deg, #6c5ce7, #00cec9);
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  color: #fff;
+  transition: transform .15s ease;
+}
+#qwen-pb-toggle:hover { transform: scale(1.08); }
+#qwen-pb-toggle.active { outline: 3px solid #fff3; }
+
+#qwen-pb-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 80px;
+  width: 320px;
+  max-height: 78vh;
+  overflow-y: auto;
+  background: #11142b;
+  color: #e8eaf6;
+  border: 1px solid #2a2f55;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  z-index: 2147483647;
+  font-family: "Segoe UI", Tahoma, system-ui, sans-serif;
+  direction: rtl;
+  transform: translateY(20px) scale(.98);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+#qwen-pb-panel.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.qpb-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #6c5ce7, #00cec9);
+  border-radius: 13px 13px 0 0;
+  font-weight: 700; font-size: 14px;
+}
+.qpb-header button {
+  background: rgba(255,255,255,.2); border: none; color: #fff;
+  width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 13px;
+}
+
+.qpb-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+#qwen-pb-panel button#qpb-blueprint,
+#qwen-pb-panel button#qpb-extract,
+#qwen-pb-panel button#qpb-paste,
+#qwen-pb-panel button#qpb-download {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #2b3160;
+  transition: background .15s ease;
+}
+#qwen-pb-panel button#qpb-blueprint { background: linear-gradient(135deg, #6c5ce7, #00cec9); }
+#qwen-pb-panel button#qpb-download { background: linear-gradient(135deg, #00b894, #0984e3); }
+#qwen-pb-panel button:hover { filter: brightness(1.12); }
+#qwen-pb-panel button:disabled { opacity: .5; cursor: not-allowed; filter: none; }
+
+#qpb-paste-area {
+  width: 100%;
+  height: 110px;
+  resize: vertical;
+  background: #0a0c1e;
+  color: #cdd2ff;
+  border: 1px solid #2a2f55;
+  border-radius: 9px;
+  padding: 8px;
+  font-size: 11px;
+  font-family: "Courier New", monospace;
+  line-height: 1.5;
+}
+
+.qpb-files {
+  margin-top: 4px;
+  border-top: 1px dashed #2a2f55;
+  padding-top: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.qpb-empty { font-size: 12px; color: #7e85b5; text-align: center; padding: 6px; }
+.qpb-file {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 8px; font-size: 12px;
+  background: #1a1e3a; margin-bottom: 5px;
+}
+.qpb-file .qpb-ico { font-size: 14px; }
+.qpb-file .qpb-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; text-align: left; }
+.qpb-file .qpb-del { cursor: pointer; color: #ff7675; font-weight: 700; }
+
+.qpb-hint { font-size: 10.5px; color: #7e85b5; line-height: 1.5; }
+
+#qpb-toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: #222744;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  z-index: 2147483647;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  max-width: 80vw;
+  text-align: center;
+}
+#qpb-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#qpb-toast.err { background: #b33939; }
